@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse the Straventis subject directory, organized for reusable tutorials across tutoring platforms.">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Subjects — Straventis Learning Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body>
+  <a class="skip-link" href="#subject-main">Skip to subject directory</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Straventis tutorials home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>STRAVENTIS<span class="brand-sub">LEARNING LIBRARY</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="index.html#library">Tutorials</a>
+      <a class="nav-link" aria-current="page" href="subjects.html">Subjects</a>
+      <a class="nav-link" href="index.html#approach">How to use this</a>
+      <a class="nav-cta" href="index.html#library">Explore tutorials <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="subject-main">
+    <section class="subject-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> A SHARED SUBJECT MAP</p>
+      <h1>One subject list.<br><em>Many ways to teach.</em></h1>
+      <p>Browse the subjects once, then reuse the same tutorial material across tutoring profiles and platforms. The catalog is grouped by area; each subject has a matching source folder in the repository.</p>
+      <div class="subject-summary"><span><b id="subject-count">49</b> SUBJECTS</span><span>ONE CANONICAL LIBRARY</span><span>PLATFORM LABELS KEPT SEPARATE</span></div>
+    </section>
+    <section class="subject-directory" aria-label="Subject directory">
+      <div class="directory-tools">
+        <div class="area-filters" role="group" aria-label="Filter by subject area">
+          <button class="filter-chip is-active" type="button" data-area="all" aria-pressed="true">All areas</button>
+          <button class="filter-chip" type="button" data-area="mathematics" aria-pressed="false">Mathematics</button>
+          <button class="filter-chip" type="button" data-area="computing-data" aria-pressed="false">Computing &amp; data</button>
+          <button class="filter-chip" type="button" data-area="engineering-science" aria-pressed="false">Science &amp; engineering</button>
+          <button class="filter-chip" type="button" data-area="school-foundations" aria-pressed="false">School foundations</button>
+          <button class="filter-chip" type="button" data-area="test-prep" aria-pressed="false">Test prep</button>
+          <button class="filter-chip" type="button" data-area="professional" aria-pressed="false">Professional</button>
+        </div>
+        <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search subjects</span><input id="subject-search" type="search" placeholder="Search subjects" autocomplete="off"></label>
+      </div>
+      <div id="subject-groups" class="subject-groups" aria-live="polite"></div>
+      <p id="subject-empty" class="empty-state" hidden>No subjects match that search. Try a shorter phrase or another area.</p>
+      <p class="directory-note"><span class="footnote-star">✳</span> Adding another platform? Map its public subject labels to these shared subject IDs in the repository.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>STRAVENTIS<span class="brand-sub">LEARNING LIBRARY</span></span></a>
+    <span>Independent learning, one useful step at a time.</span>
+    <a class="back-top" href="#subject-main">Back to top ↑</a>
+    <span class="copyright">© <span id="year"></span> STRAVENTIS</span>
+  </footer>
+  <script src="subjects.js"></script>
+</body>
+</html>
