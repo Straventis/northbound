@@ -1,4 +1,4 @@
-# Straventis Tutorials
+# True North, Coaching by Straventis
 
 GitHub repository: `northbound`.
 
@@ -20,6 +20,8 @@ Serve the project root with any static HTTP server and open `index.html`. The tu
 
 ## Hosting
 
-The site works as static HTML, CSS, JavaScript, and JSON. The build output is `dist/`. A static host can publish the public lesson library from that folder. The learner login and assignment dashboard described in `docs/architecture.md` need a small backend, so the current static site does not claim to authenticate users or store assignments.
+The public site is published with GitHub Pages at [True North, Coaching by Straventis](https://straventis.github.io/northbound/). Pushes to `main` run `.github/workflows/deploy-pages.yml`, which builds the static site into `dist/` and deploys it. Run `node scripts/build.mjs` to build locally.
 
-The custom domain `coaching.straventis.com` is not configured here; choose the final subdomain and add its DNS record with your domain provider before attaching it to a host.
+The learner login and assignment dashboard described in `docs/architecture.md` need a small backend. The current static site does not authenticate users or store assignments.
+
+A custom domain can be added later through the repository's Pages settings and your DNS provider. `truenorth.straventis.com` is not configured here.
