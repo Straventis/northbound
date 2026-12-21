@@ -1,0 +1,83 @@
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand { gap: 10px; }
+.compass-mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.brand-footer .compass-mark { width: 42px; height: 42px; }
+.compass-needle {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: compass-search 10s linear infinite;
+}
+
+/* Search for five seconds, settle for two, and point north for three. */
+@keyframes compass-search {
+  0% { transform: rotate(0deg); }
+  8% { transform: rotate(640deg); }
+  16% { transform: rotate(1390deg); }
+  20% { transform: rotate(1230deg); }
+  28% { transform: rotate(2100deg); }
+  36% { transform: rotate(2840deg); }
+  43% { transform: rotate(3500deg); }
+  50% {
+    transform: rotate(4320deg);
+    animation-timing-function: cubic-bezier(.25, .814, .65, 1);
+  }
+  70%, 100% { transform: rotate(5040deg); }
+}
+
+.compass-toggle {
+  display: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--forest);
+  cursor: pointer;
+}
+.compass-controls-ready .compass-toggle { display: grid; }
+.compass-toggle:hover { background: #e4ebd9; }
+.compass-toggle svg { width: 16px; height: 16px; }
+.compass-toggle .play-icon { display: none; }
+[data-compass-paused] .compass-needle { animation-play-state: paused; }
+[data-compass-paused] .compass-toggle .pause-icon { display: none; }
+[data-compass-paused] .compass-toggle .play-icon { display: block; }
+
+.nav-cta .nav-label, .nav-cta .nav-short { margin-left: 0; }
+.nav-cta .nav-short { display: none; }
+
+@media (max-width: 900px) {
+  .site-header nav { gap: 16px; }
+}
+@media (max-width: 760px) {
+  .site-header .nav-link { display: none; }
+  .site-header .nav-label { display: none; }
+  .site-header .nav-short { display: inline; }
+  .compass-mark { width: 42px; height: 42px; }
+  .brand-group { gap: 4px; }
+  .brand { gap: 7px; }
+}
+@media (max-width: 380px) {
+  .site-header { height: auto; min-height: 72px; padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+  .site-header nav { margin-left: auto; }
+  .site-header .brand { font-size: 16px; }
+  .site-header .brand-sub { letter-spacing: 0; }
+  .site-header .compass-mark { width: 36px; height: 36px; }
+  .compass-toggle { width: 28px; height: 28px; padding: 5px; }
+  .nav-cta .nav-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .compass-needle { animation: none; }
+  .compass-controls-ready .compass-toggle { display: none; }
+}

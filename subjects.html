@@ -11,19 +11,41 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="subjects.css">
+  <link rel="stylesheet" href="compass.css">
 </head>
 <body>
   <a class="skip-link" href="#subject-main">Skip to subject directory</a>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="True North, Coaching by Straventis home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>True North<span class="brand-sub">Coaching by Straventis</span></span>
-    </a>
+    <div class="brand-group">
+      <a class="brand" href="index.html" aria-label="True North, Coaching by Straventis home">
+        <svg class="compass-mark" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+          <circle cx="26" cy="26" r="24" fill="#f8faf3" stroke="#214c3f" stroke-width="1.8"/>
+          <circle cx="26" cy="26" r="20.5" fill="none" stroke="#607966" stroke-width="1.2" stroke-dasharray=".7 2.52"/>
+          <path d="M26 12v2 M40 26h-2 M26 40v-2 M12 26h2" fill="none" stroke="#214c3f" stroke-width="1.3"/>
+          <path d="M16 16 36 36 M36 16 16 36" fill="none" stroke="#9aa992" stroke-width=".8"/>
+          <text x="26" y="10.5" text-anchor="middle" fill="#a63d32" font-family="Manrope, sans-serif" font-size="6.5" font-weight="800">N</text>
+          <g class="compass-needle">
+            <path d="M26 13 21 26 26 26Z" fill="#a63d32"/>
+            <path d="M26 13 31 26 26 26Z" fill="#dc7357"/>
+            <path d="M26 39 21 26 26 26Z" fill="#48715a"/>
+            <path d="M26 39 31 26 26 26Z" fill="#214c3f"/>
+          </g>
+          <circle cx="26" cy="26" r="2.1" fill="#f8faf3" stroke="#214c3f" stroke-width="1.2"/>
+        </svg>
+        <span>True North<span class="brand-sub">Coaching by Straventis</span></span>
+      </a>
+      <button class="compass-toggle" type="button" aria-label="Pause compass animation" title="Pause compass animation">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path class="pause-icon" d="M5 3v10 M11 3v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path class="play-icon" d="M5 3 13 8 5 13Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
     <nav aria-label="Main navigation">
       <a class="nav-link" href="index.html#library">Tutorials</a>
       <a class="nav-link" aria-current="page" href="subjects.html">Subjects</a>
       <a class="nav-link" href="index.html#approach">How to use this</a>
-      <a class="nav-cta" href="index.html#library">Explore tutorials <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="index.html#library"><span class="nav-label">Explore tutorials</span><span class="nav-short">Library</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main id="subject-main">
@@ -52,11 +74,25 @@
     </section>
   </main>
   <footer class="site-footer">
-    <a class="brand brand-footer" href="index.html" aria-label="True North, Coaching by Straventis home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>True North<span class="brand-sub">Coaching by Straventis</span></span></a>
+    <a class="brand brand-footer" href="index.html" aria-label="True North, Coaching by Straventis home"><svg class="compass-mark" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+        <circle cx="26" cy="26" r="24" fill="#f8faf3" stroke="#214c3f" stroke-width="1.8"/>
+        <circle cx="26" cy="26" r="20.5" fill="none" stroke="#607966" stroke-width="1.2" stroke-dasharray=".7 2.52"/>
+        <path d="M26 12v2 M40 26h-2 M26 40v-2 M12 26h2" fill="none" stroke="#214c3f" stroke-width="1.3"/>
+        <path d="M16 16 36 36 M36 16 16 36" fill="none" stroke="#9aa992" stroke-width=".8"/>
+        <text x="26" y="10.5" text-anchor="middle" fill="#a63d32" font-family="Manrope, sans-serif" font-size="6.5" font-weight="800">N</text>
+        <g class="compass-needle">
+          <path d="M26 13 21 26 26 26Z" fill="#a63d32"/>
+          <path d="M26 13 31 26 26 26Z" fill="#dc7357"/>
+          <path d="M26 39 21 26 26 26Z" fill="#48715a"/>
+          <path d="M26 39 31 26 26 26Z" fill="#214c3f"/>
+        </g>
+        <circle cx="26" cy="26" r="2.1" fill="#f8faf3" stroke="#214c3f" stroke-width="1.2"/>
+      </svg><span>True North<span class="brand-sub">Coaching by Straventis</span></span></a>
     <span>Independent learning, one useful step at a time.</span>
     <a class="back-top" href="#subject-main">Back to top ↑</a>
     <span class="copyright">© <span id="year"></span> STRAVENTIS</span>
   </footer>
+  <script src="compass.js"></script>
   <script src="subjects.js"></script>
 </body>
 </html>

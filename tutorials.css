@@ -36,11 +36,11 @@
 .topic-list li { border-top: 1px solid var(--line); }
 .topic-link { display: block; padding: 13px 4px; }
 .topic-link strong, .topic-link span { display: block; }
-.topic-level { margin-left: 9px; font: 500 11px var(--mono); color: var(--muted); }
+.topic-level { margin-left: 9px; font: 500 12px var(--mono); color: var(--muted); }
 .topic-link strong { color: var(--ink); }
-.topic-link span { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.topic-link span { font-size: 16px; color: var(--muted); margin-top: 2px; }
 .topic-link:hover strong, .topic-back:hover { text-decoration: underline; }
-.topic-back { display: inline-block; color: var(--forest); font-size: 14px; margin-bottom: 12px; }
+.topic-back { display: inline-block; color: var(--forest); font-size: 16px; margin-bottom: 12px; }
 .lesson-content h3 { margin-top: 20px; }
 .answer-details { padding: 12px 15px; background: #e8eddc; margin: 20px 0 6px; }
 .answer-details summary { cursor: pointer; font-weight: 600; }
