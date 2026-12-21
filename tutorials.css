@@ -1,0 +1,49 @@
+.subject-visual {
+  display: grid;
+  place-items: center;
+  height: 190px;
+  overflow: hidden;
+  background: #dfe9d2;
+  color: #36563f;
+  position: relative;
+}
+
+.subject-visual::before,
+.subject-visual::after {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .22;
+}
+
+.subject-visual::after { width: 112px; height: 112px; }
+.subject-visual-symbol {
+  z-index: 1;
+  font: 700 clamp(27px, 3vw, 42px)/1 var(--display);
+  letter-spacing: -.05em;
+}
+.visual-act-prep { background: #e9e1d5; color: #715d43; }
+.visual-calculus { background: #dce6d2; color: #3d5b3b; }
+.visual-logic { background: #d5e1de; color: #356459; }
+.visual-physics { background: #dce4eb; color: #466177; }
+.visual-algebra { background: #e5e9d4; color: #58683d; }
+.visual-geometry { background: #eadfd9; color: #76564c; }
+
+.topic-list { list-style: none; padding: 0; margin: 20px 0 0; }
+.topic-list li { border-top: 1px solid var(--line); }
+.topic-link { display: block; padding: 13px 4px; }
+.topic-link strong, .topic-link span { display: block; }
+.topic-level { margin-left: 9px; font: 500 11px var(--mono); color: var(--muted); }
+.topic-link strong { color: var(--ink); }
+.topic-link span { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.topic-link:hover strong, .topic-back:hover { text-decoration: underline; }
+.topic-back { display: inline-block; color: var(--forest); font-size: 14px; margin-bottom: 12px; }
+.lesson-content h3 { margin-top: 20px; }
+.answer-details { padding: 12px 15px; background: #e8eddc; margin: 20px 0 6px; }
+.answer-details summary { cursor: pointer; font-weight: 600; }
+.answer-details p { margin: 10px 0 0; }
+.dialog-return { border: 0; cursor: pointer; font-family: inherit; }
+#dialog-title:focus { outline: none; }

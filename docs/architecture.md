@@ -14,7 +14,7 @@ This repository is prepared for a staged learner portal. Google sign-in and the 
 
 ### Phase 1: public library
 
-Use `data/subjects.json` as the subject catalog and add Markdown tutorials under `subjects/<area>/<subject-id>/tutorials/`. Keep all content safe to publish. Store platform-specific wording and labels under `platforms/`.
+Use `data/subjects.json` as the subject catalog and add Markdown tutorials under `subjects/<area>/<subject-id>/tutorials/`. Register each public guide in `data/tutorials.json` under its pathway. The build copies the registered sources to the static site. Keep all content safe to publish. Store platform-specific wording and labels under `platforms/`.
 
 ### Phase 2: Google sign-in
 

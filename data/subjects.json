@@ -47,5 +47,7 @@
   {"id":"sat-writing","area":"test-prep","title":"SAT Writing"},
   {"id":"statistics","area":"mathematics","title":"Statistics"},
   {"id":"tableau","area":"computing-data","title":"Tableau"},
-  {"id":"trigonometry","area":"mathematics","title":"Trigonometry"}
+  {"id":"trigonometry","area":"mathematics","title":"Trigonometry"},
+  {"id":"college-algebra","area":"mathematics","title":"College Algebra"},
+  {"id":"act-writing","area":"test-prep","title":"ACT Writing"}
 ]
