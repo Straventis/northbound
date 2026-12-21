@@ -1,72 +1,138 @@
-const guides = {
-  "guide-1": {
-    category: "PLANNING · 6 MIN READ",
-    title: "Turn a broad goal into a workable plan",
-    intro: "A useful plan connects the outcome you want to a small number of actions you can actually take.",
-    steps: [
-      ["Describe the outcome", "Write one sentence about what will be different when this work is complete. Keep it concrete enough that you could recognize it."],
-      ["Name the constraints", "List the time, people, information, or decisions the work depends on. Mark what is fixed and what you can influence."],
-      ["Choose the first milestones", "Pick two or three observable checkpoints between today and the outcome. Put them in the order they need to happen."],
-      ["Make the first move small", "Choose one action you can start without waiting for the whole plan to be perfect. Give it an owner and a date."],
-    ],
-    prompt: "If I could make useful progress in the next 48 hours, what would I do first?",
-  },
-  "guide-2": {
-    category: "DECISION MAKING · 5 MIN READ",
-    title: "Make a decision with incomplete information",
-    intro: "You rarely get every fact before a decision is due. Separate the unknowns that matter from the ones that can be learned later.",
-    steps: [
-      ["State the decision", "Write the choice in plain language and note when it needs to be made. If the decision can be revisited, say so."],
-      ["Set the criteria", "Choose a few things the best option must do. Include practical limits such as time, cost, risk, or impact."],
-      ["Sort facts from assumptions", "List what you know, what you believe, and what you do not know. Identify which uncertain point could change your choice."],
-      ["Choose a next step", "Get one high value answer if time allows. Then decide, record the reason, and set a moment to review the result."],
-    ],
-    prompt: "What is the one unknown most likely to change my decision?",
-  },
-  "guide-3": {
-    category: "COMMUNICATION · 4 MIN READ",
-    title: "Prepare a focused working session",
-    intro: "A good working session has a question to answer, the right inputs, and a clear finish line.",
-    steps: [
-      ["Choose one purpose", "Write the question the group should answer or the task it should complete. Use that to decide who needs to join."],
-      ["Share context ahead of time", "Send only the information people need to participate. Point out any decision, draft, or data they should review."],
-      ["Plan the work, not just the agenda", "Break the time into a few activities. Leave room to compare ideas, resolve open points, and agree on a conclusion."],
-      ["Close with ownership", "Summarize decisions, next actions, owners, and dates before everyone leaves. Share the notes while they are still fresh."],
-    ],
-    prompt: "By the end of the session, what should be clearer or decided?",
-  },
-  "guide-4": {
-    category: "PLANNING · 5 MIN READ",
-    title: "Review progress and choose what comes next",
-    intro: "A short review helps you keep what is working, address what is stuck, and update the plan with evidence.",
-    steps: [
-      ["Compare with the intended outcome", "Look at what has changed since the last review. Use observable results where you can, not only a sense of activity."],
-      ["Notice what helped", "Name the actions, conditions, and decisions that made progress easier. Keep the practices that are still useful."],
-      ["Surface friction", "Identify the biggest delay, uncertainty, or dependency. Decide whether it needs a conversation, a change of scope, or more information."],
-      ["Set the next checkpoint", "Update the next few actions and choose when to look again. A plan should respond to what you learn."],
-    ],
-    prompt: "What did I learn that should change the next part of my plan?",
-  },
-};
-
-const cards = [...document.querySelectorAll(".tutorial-card")];
+const grid = document.querySelector("#tutorial-grid");
 const filters = [...document.querySelectorAll(".filter-chip")];
 const searchInput = document.querySelector("#tutorial-search");
 const emptyState = document.querySelector("#empty-state");
 const dialog = document.querySelector("#tutorial-dialog");
+const dialogTitle = document.querySelector("#dialog-title");
+const dialogCategory = document.querySelector("#dialog-category");
+const dialogBody = document.querySelector("#dialog-body");
+let catalog = null;
 let activeCategory = "all";
+let navigation = 0;
 
-function updateLibrary() {
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function lessonsFor(group) {
+  return catalog.lessons.filter((lesson) => lesson.group === group);
+}
+
+function drawLibrary() {
+  if (!catalog) return;
   const query = searchInput.value.trim().toLowerCase();
-  let visible = 0;
-  for (const card of cards) {
-    const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
-    const matchesSearch = `${card.dataset.title} ${card.dataset.category} ${card.querySelector("p").textContent}`.toLowerCase().includes(query);
-    const show = matchesCategory && matchesSearch;
-    card.hidden = !show;
-    if (show) visible += 1;
+  const visible = catalog.groups.filter((group) => {
+    const searchable = [group.title, group.summary, ...lessonsFor(group.id)
+      .flatMap((lesson) => [lesson.title, lesson.summary])].join(" ").toLowerCase();
+    return (activeCategory === "all" || activeCategory === group.id) && searchable.includes(query);
+  });
+  grid.replaceChildren();
+  for (const group of visible) {
+    const card = element("a", "tutorial-card");
+    card.href = `#subject/${group.id}`;
+    const visual = element("div", `subject-visual visual-${group.id}`);
+    visual.setAttribute("aria-hidden", "true");
+    visual.append(element("span", "subject-visual-symbol", group.symbol));
+    const meta = element("div", "card-meta");
+    meta.append(element("span", "", group.level), element("span", "", `${lessonsFor(group.id).length} TOPICS`));
+    const link = element("span", "card-link", "Explore topics");
+    link.append(element("b", "", "↗"));
+    card.append(visual, meta, element("h3", "", group.title), element("p", "", group.summary), link);
+    grid.append(card);
   }
-  emptyState.hidden = visible !== 0;
+  emptyState.hidden = visible.length > 0;
+}
+
+function showDialog(title, category) {
+  dialogTitle.textContent = title;
+  dialogCategory.textContent = category;
+  dialogBody.replaceChildren();
+  if (!dialog.open) dialog.showModal();
+  dialogTitle.tabIndex = -1;
+  dialogTitle.focus();
+}
+
+function showGroup(group) {
+  showDialog(group.title, "Subject pathway");
+  dialogBody.append(element("p", "", group.summary));
+  const list = element("ul", "topic-list");
+  for (const lesson of lessonsFor(group.id)) {
+    const item = element("li");
+    const link = element("a", "topic-link");
+    link.href = `#lesson/${lesson.id}`;
+    const title = element("strong", "", lesson.title);
+    if (lesson.level) title.append(element("small", "topic-level", lesson.level));
+    link.append(title, element("span", "", lesson.summary));
+    item.append(link);
+    list.append(item);
+  }
+  dialogBody.append(list);
+}
+
+async function showLesson(lesson) {
+  const group = catalog.groups.find((item) => item.id === lesson.group);
+  showDialog(lesson.title, lesson.level ? `${group.title} · ${lesson.level}` : group.title);
+  const back = element("a", "topic-back", `← All ${group.title} topics`);
+  back.href = `#subject/${group.id}`;
+  const content = element("div", "lesson-content", "Loading guide…");
+  dialogBody.append(back, content);
+  const current = navigation;
+  try {
+    const response = await fetch(lesson.path);
+    if (!response.ok) throw new Error("Guide unavailable");
+    const markdown = await response.text();
+    if (current !== navigation || !dialog.open) return;
+    content.replaceChildren();
+    const fragment = document.createElement("div");
+    renderMarkdownInto(markdown, fragment);
+    content.replaceChildren(...fragment.childNodes);
+  } catch {
+    if (current === navigation && dialog.open) content.textContent = "This guide could not be loaded. Please try again.";
+  }
+}
+
+// Render template headings, paragraphs and lists as text nodes.
+function renderMarkdownInto(markdown, container) {
+  const source = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+  let target = container;
+  for (const block of source.trim().split(/\r?\n\s*\r?\n/)) {
+    const text = block.trim();
+    if (!text || text.startsWith("# ")) continue;
+    if (text.startsWith("## ")) {
+      const heading = text.slice(3).trim();
+      if (heading.toLowerCase() === "answer") {
+        const details = element("details", "answer-details");
+        details.append(element("summary", "", "Show answer"));
+        container.append(details);
+        target = details;
+      } else {
+        target = container;
+        container.append(element("h3", "", heading));
+      }
+    } else if (/^(?:[-*] |\d+\. )/.test(text)) {
+      const list = element(/^\d+\. /.test(text) ? "ol" : "ul");
+      for (const line of text.split(/\r?\n/)) {
+        list.append(element("li", "", line.replace(/^(?:[-*] |\d+\. )/, "")));
+      }
+      target.append(list);
+    } else {
+      target.append(element("p", "", text.replace(/\r?\n/g, " ")));
+    }
+  }
+}
+
+function navigate() {
+  if (!catalog) return;
+  navigation += 1;
+  const hash = window.location.hash;
+  const group = catalog.groups.find((item) => hash === `#subject/${item.id}`);
+  const lesson = catalog.lessons.find((item) => hash === `#lesson/${item.id}`);
+  if (group) showGroup(group);
+  else if (lesson) showLesson(lesson);
+  else if (dialog.open) dialog.close();
 }
 
 filters.forEach((button) => {
@@ -77,51 +143,33 @@ filters.forEach((button) => {
       item.classList.toggle("is-active", active);
       item.setAttribute("aria-pressed", String(active));
     });
-    updateLibrary();
+    drawLibrary();
   });
 });
-searchInput.addEventListener("input", updateLibrary);
-
-function renderGuide(id) {
-  const guide = guides[id];
-  if (!guide) return false;
-  document.querySelector("#dialog-category").textContent = guide.category;
-  document.querySelector("#dialog-title").textContent = guide.title;
-  const body = document.querySelector("#dialog-body");
-  body.replaceChildren();
-  const intro = document.createElement("p");
-  intro.textContent = guide.intro;
-  body.append(intro);
-  guide.steps.forEach(([heading, detail], index) => {
-    const section = document.createElement("section");
-    const title = document.createElement("h3");
-    title.textContent = `${String(index + 1).padStart(2, "0")} / ${heading}`;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = detail;
-    section.append(title, paragraph);
-    body.append(section);
-  });
-  const prompt = document.createElement("p");
-  prompt.className = "prompt";
-  prompt.textContent = guide.prompt;
-  body.append(prompt);
-  return true;
-}
-
-cards.forEach((card) => {
-  card.addEventListener("click", (event) => {
-    event.preventDefault();
-    const id = card.getAttribute("href").slice(1);
-    if (renderGuide(id)) dialog.showModal();
-  });
-});
-
+searchInput.addEventListener("input", drawLibrary);
 document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+document.querySelector(".dialog-return").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener("close", () => {
-  const hash = window.location.hash;
-  if (hash.startsWith("#guide-")) history.replaceState(null, "", "#library");
+  navigation += 1;
+  if (/^#(?:subject|lesson)\//.test(window.location.hash)) history.replaceState(null, "", "#library");
 });
+window.addEventListener("hashchange", navigate);
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+fetch("data/tutorials.json")
+  .then((response) => {
+    if (!response.ok) throw new Error("Catalog unavailable");
+    return response.json();
+  })
+  .then((data) => {
+    catalog = data;
+    drawLibrary();
+    navigate();
+  })
+  .catch(() => {
+    grid.textContent = "The tutorial catalog is unavailable right now.";
+    emptyState.hidden = true;
+  });

@@ -1,0 +1,323 @@
+{
+  "groups": [
+    {
+      "id": "act-prep",
+      "title": "ACT Prep",
+      "summary": "Practice English, math, and reading, with optional science and writing.",
+      "symbol": "A C T",
+      "level": "Test preparation"
+    },
+    {
+      "id": "calculus",
+      "title": "Calculus 101",
+      "summary": "Start with derivatives and integrals, then explore advanced topics.",
+      "symbol": "∫ f(x) dx",
+      "level": "Foundations and advanced topics"
+    },
+    {
+      "id": "logic",
+      "title": "Logic",
+      "summary": "Evaluate statements, arguments, and logical implications.",
+      "symbol": "p ⇒ q",
+      "level": "Foundations"
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "summary": "Explore mechanics, waves, energy, fields, and modern physics.",
+      "symbol": "F = ma",
+      "level": "Foundations and advanced topics"
+    },
+    {
+      "id": "algebra",
+      "title": "Algebra",
+      "summary": "Build skills from middle school through college and AP-aligned review.",
+      "symbol": "x² + y²",
+      "level": "Multiple levels"
+    },
+    {
+      "id": "geometry",
+      "title": "Geometry",
+      "summary": "Study triangles and use trigonometry to relate sides and angles.",
+      "symbol": "△  π",
+      "level": "Foundations"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "act-prep-english",
+      "group": "act-prep",
+      "subjectId": "act-english",
+      "title": "ACT English",
+      "summary": "Choose edits that improve grammar and clarity.",
+      "path": "subjects/test-prep/act-english/tutorials/english.md"
+    },
+    {
+      "id": "act-prep-math",
+      "group": "act-prep",
+      "subjectId": "act-math",
+      "title": "ACT Math",
+      "summary": "Translate a word problem into an equation.",
+      "path": "subjects/test-prep/act-math/tutorials/math.md"
+    },
+    {
+      "id": "act-prep-reading",
+      "group": "act-prep",
+      "subjectId": "act-reading",
+      "title": "ACT Reading",
+      "summary": "Support an inference with evidence from a passage.",
+      "path": "subjects/test-prep/act-reading/tutorials/reading.md"
+    },
+    {
+      "id": "act-prep-science",
+      "group": "act-prep",
+      "subjectId": "act-science",
+      "title": "ACT Science",
+      "summary": "Interpret a graph and compare data.",
+      "path": "subjects/test-prep/act-science/tutorials/science.md"
+    },
+    {
+      "id": "calculus-limits",
+      "group": "calculus",
+      "subjectId": "calculus",
+      "title": "Limits",
+      "summary": "Evaluate a limit by simplifying an expression.",
+      "path": "subjects/mathematics/calculus/tutorials/limits.md"
+    },
+    {
+      "id": "calculus-differential",
+      "group": "calculus",
+      "subjectId": "calculus",
+      "title": "Differential calculus",
+      "summary": "Use a derivative to find an instantaneous rate of change.",
+      "path": "subjects/mathematics/calculus/tutorials/differential.md"
+    },
+    {
+      "id": "calculus-integral",
+      "group": "calculus",
+      "subjectId": "calculus",
+      "title": "Integral calculus",
+      "summary": "Connect a definite integral to accumulated change.",
+      "path": "subjects/mathematics/calculus/tutorials/integral.md"
+    },
+    {
+      "id": "calculus-sequences-series",
+      "group": "calculus",
+      "subjectId": "calculus",
+      "title": "Sequences and series",
+      "summary": "Distinguish a sequence from a series and sum a geometric series.",
+      "path": "subjects/mathematics/calculus/tutorials/sequences-series.md",
+      "level": "Intermediate"
+    },
+    {
+      "id": "calculus-multivariable",
+      "group": "calculus",
+      "subjectId": "calculus",
+      "title": "Multivariable calculus",
+      "summary": "Compute a partial derivative while holding other variables fixed.",
+      "path": "subjects/mathematics/calculus/tutorials/multivariable.md",
+      "level": "Advanced"
+    },
+    {
+      "id": "calculus-differential-equations",
+      "group": "calculus",
+      "subjectId": "differential-equations",
+      "title": "Differential equations",
+      "summary": "Check whether a function solves a simple differential equation.",
+      "path": "subjects/mathematics/differential-equations/tutorials/differential-equations.md",
+      "level": "Advanced"
+    },
+    {
+      "id": "logic-implications",
+      "group": "logic",
+      "subjectId": "logic",
+      "title": "Statements and implications",
+      "summary": "Evaluate an implication and distinguish it from its converse.",
+      "path": "subjects/mathematics/logic/tutorials/implications.md"
+    },
+    {
+      "id": "physics-work-energy",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Energy and work",
+      "summary": "Calculate work done by a constant force.",
+      "path": "subjects/engineering-science/physics/tutorials/work-energy.md"
+    },
+    {
+      "id": "physics-kinematics",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Motion and kinematics",
+      "summary": "Use constant-acceleration equations to describe motion.",
+      "path": "subjects/engineering-science/physics/tutorials/kinematics.md"
+    },
+    {
+      "id": "physics-forces",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Forces and dynamics",
+      "summary": "Apply Newton’s second law to a net force.",
+      "path": "subjects/engineering-science/physics/tutorials/forces.md"
+    },
+    {
+      "id": "physics-momentum",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Momentum and collisions",
+      "summary": "Use momentum and impulse to analyze a collision.",
+      "path": "subjects/engineering-science/physics/tutorials/momentum.md"
+    },
+    {
+      "id": "physics-rotation",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Rotational motion",
+      "summary": "Relate torque, moment of inertia, and angular momentum.",
+      "path": "subjects/engineering-science/physics/tutorials/rotation.md"
+    },
+    {
+      "id": "physics-gravitation",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Gravitation and orbits",
+      "summary": "Relate orbital motion to gravity and Kepler’s laws.",
+      "path": "subjects/engineering-science/physics/tutorials/gravitation.md"
+    },
+    {
+      "id": "physics-waves",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Oscillations and waves",
+      "summary": "Connect frequency, wavelength, and wave speed.",
+      "path": "subjects/engineering-science/physics/tutorials/waves.md"
+    },
+    {
+      "id": "physics-thermodynamics",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Thermodynamics",
+      "summary": "Distinguish heat and temperature and apply a gas law.",
+      "path": "subjects/engineering-science/physics/tutorials/thermodynamics.md"
+    },
+    {
+      "id": "physics-fluids",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Fluids",
+      "summary": "Calculate fluid pressure and recognize buoyancy.",
+      "path": "subjects/engineering-science/physics/tutorials/fluids.md"
+    },
+    {
+      "id": "physics-electricity",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Electricity and circuits",
+      "summary": "Use Ohm’s law to relate voltage, current, and resistance.",
+      "path": "subjects/engineering-science/physics/tutorials/electricity.md"
+    },
+    {
+      "id": "physics-magnetism",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Magnetism and induction",
+      "summary": "Explain when a changing magnetic flux induces voltage.",
+      "path": "subjects/engineering-science/physics/tutorials/magnetism.md"
+    },
+    {
+      "id": "physics-optics",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Optics",
+      "summary": "Apply reflection and refraction concepts to light.",
+      "path": "subjects/engineering-science/physics/tutorials/optics.md"
+    },
+    {
+      "id": "physics-modern-physics",
+      "group": "physics",
+      "subjectId": "physics",
+      "title": "Modern physics",
+      "summary": "Recognize photon energy and the scope of modern physics.",
+      "path": "subjects/engineering-science/physics/tutorials/modern-physics.md"
+    },
+    {
+      "id": "algebra-middle-school",
+      "group": "algebra",
+      "subjectId": "prealgebra",
+      "title": "Middle school algebra",
+      "summary": "Solve a one-variable equation using inverse operations.",
+      "path": "subjects/mathematics/prealgebra/tutorials/middle-school.md"
+    },
+    {
+      "id": "algebra-high-school",
+      "group": "algebra",
+      "subjectId": "algebra-1",
+      "title": "High school algebra",
+      "summary": "Find the slope and intercept of a linear equation.",
+      "path": "subjects/mathematics/algebra-1/tutorials/high-school.md"
+    },
+    {
+      "id": "algebra-ap-review",
+      "group": "algebra",
+      "subjectId": "precalculus",
+      "title": "AP Precalculus algebra review",
+      "summary": "Review function composition using algebraic substitution.",
+      "path": "subjects/mathematics/precalculus/tutorials/ap-review.md"
+    },
+    {
+      "id": "algebra-college-algebra",
+      "group": "algebra",
+      "subjectId": "college-algebra",
+      "title": "College algebra",
+      "summary": "Solve a quadratic equation by factoring.",
+      "path": "subjects/mathematics/college-algebra/tutorials/college-algebra.md"
+    },
+    {
+      "id": "geometry-triangles",
+      "group": "geometry",
+      "subjectId": "geometry",
+      "title": "Triangle geometry",
+      "summary": "Use the Pythagorean theorem in a right triangle.",
+      "path": "subjects/mathematics/geometry/tutorials/triangles.md"
+    },
+    {
+      "id": "geometry-trigonometry",
+      "group": "geometry",
+      "subjectId": "trigonometry",
+      "title": "Trigonometry",
+      "summary": "Use sine, cosine, and tangent in a right triangle.",
+      "path": "subjects/mathematics/trigonometry/tutorials/trigonometry.md"
+    },
+    {
+      "id": "act-prep-writing",
+      "group": "act-prep",
+      "subjectId": "act-writing",
+      "title": "ACT Writing",
+      "summary": "Develop a clear position with supporting reasoning.",
+      "path": "subjects/test-prep/act-writing/tutorials/writing.md"
+    },
+    {
+      "id": "logic-truth-tables",
+      "group": "logic",
+      "subjectId": "logic",
+      "title": "Truth tables",
+      "summary": "Evaluate a compound statement using a truth table.",
+      "path": "subjects/mathematics/logic/tutorials/truth-tables.md"
+    },
+    {
+      "id": "logic-arguments",
+      "group": "logic",
+      "subjectId": "logic",
+      "title": "Valid arguments",
+      "summary": "Test a deductive argument for validity.",
+      "path": "subjects/mathematics/logic/tutorials/arguments.md"
+    },
+    {
+      "id": "logic-quantifiers",
+      "group": "logic",
+      "subjectId": "logic",
+      "title": "Quantifiers",
+      "summary": "Distinguish universal and existential statements.",
+      "path": "subjects/mathematics/logic/tutorials/quantifiers.md"
+    }
+  ]
+}
