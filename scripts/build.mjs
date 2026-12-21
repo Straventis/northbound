@@ -21,7 +21,7 @@ for (const lesson of catalog.lessons) {
 }
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, "data"), { recursive: true });
-for (const file of ["index.html", "subjects.html", "styles.css", "subjects.css", "tutorials.css", "script.js", "subjects.js"]) {
+for (const file of ["index.html", "subjects.html", "styles.css", "subjects.css", "tutorials.css", "compass.css", "compass.js", "script.js", "subjects.js"]) {
   await cp(path.join(root, file), path.join(output, file));
 }
 for (const file of ["subjects.json", "tutorials.json"]) {
